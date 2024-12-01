@@ -1,6 +1,12 @@
 package org.uob.a2.gameobjects;
 
 public class Equipment extends GameObject implements Usable {
+    protected UseInformation useInformation;
+
+    public Equipment(String id, String name, String description, boolean hidden, UseInformation useInformation){
+        super(id, name, description, hidden);
+        this.useInformation = useInformation;
+    }
    
     /**
      * Returns a string representation of this equipment, including the attributes inherited from {@code GameObject}
@@ -11,5 +17,17 @@ public class Equipment extends GameObject implements Usable {
     @Override
     public String toString() {
         return super.toString() + ", useInformation=" + useInformation;
+    }
+
+    public UseInformation getUseInformation(){
+        return this.useInformation;
+    }
+
+    public void setUseInformation(UseInformation useInformation){
+        this.useInformation = useInformation;
+    }
+
+    public String use(GameObject target, GameState gameState){
+        return this.useInformation.getResult();
     }
 }

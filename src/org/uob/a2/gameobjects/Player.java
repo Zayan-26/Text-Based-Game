@@ -11,7 +11,78 @@ import java.util.ArrayList;
  * </p>
  */
 public class Player {
+    private String name;
+    private ArrayList<Item> inventory;
+    private ArrayList<Equipment> equipment;
+
+    public Player(String name){
+        this.name = name;
+        this.inventory = new ArrayList<>();
+        this.equipment = new ArrayList<>();
+    }
    
+
+    public String getName(){
+        return this.name;
+    }
+
+
+    //inventory methods
+    public ArrayList<Item> getInventory(){
+        return inventory;
+    }
+
+    public boolean hasItem(String itemName){
+        for(Item x : inventory){
+            if(x.getName().equals(itemName)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Item getItem(String itemName){
+        for(Item x : inventory){
+            if(x.getName().equals(itemName)){
+                return x;
+            }
+        }
+        return null;
+    }
+
+    public void addItem(Item item){
+        inventory.add(item);
+    }
+
+    
+    //equipment methods
+    public ArrayList<Equipment> getEquipment(){
+        return equipment;
+    }
+
+    public boolean hasEquipment(String equipmentName){
+        for(Equipment x : equipment){
+            if(x.getName().equals(equipmentName)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Equipment getEquipment(String equipmentName){
+        for(Equipment x : equipment){
+            if(x.getName().equals(equipmentName)){
+                return x;
+            }
+        }
+        return null;
+        
+    }
+
+    public void addEquipment(Equipment equipmentName){
+        equipment.add(equipmentName);
+    }
+
 
     /**
      * Returns a string representation of the player's current state, including their name,
