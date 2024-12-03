@@ -11,6 +11,22 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class Use extends Command {
+    private String equipmentName;
+    
+    public Use(String equipmentName, String target){
+        super(CommandType.USE, target);
+        this.equipmentName = equipmentName;
+    }
+
+    @Override
+    public String execute(GameState gameState){
+        return "execute method";
+    }
+
+    @Override
+    public String toString(){
+        return "The Command Type is USE and the target item is: " + this.value;
+    }
 
   
 }

@@ -12,6 +12,37 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class Get extends Command {
+    public Get(String item){
+        super(CommandType.GET, item);
+    }
+
+    @Override
+    public String execute(GameState gameState){
+        if(gameState.getMap().getCurrentRoom().hasItem(this.value)){
+            Item object = gameState.getMap().getCurrentRoom().getItemByName(this.value);
+            gameState.getPlayer().addItem(object);
+            gameState.getMap().getCurrentRoom().getItems().remove(object);
+            return "You pick up: " + this.value;
+        }
+        else if(gameState.getMap().getCurrentRoom().hasEquipment(this.value)){
+            Equipment equipment = gameState.getMap().getCurrentRoom().getEquipmentByName(this.value);
+            gameState.getPlayer().addEquipment(equipment);
+            gameState.getMap().getCurrentRoom().getEquipments().remove(equipment);
+            return "You pick up: " + this.value;
+        }
+        else if(gameState.getPlayer().hasItem(this.value) || gameState.getPlayer().hasEquipment(this.value)){
+            return "You already have " + this.value;
+        }
+        else{
+            return "No " + this.value + " to get.";
+
+        }
+    }
+
+    @Override
+    public String toString(){
+        return "The Command Type is GET and the target item is: " + this.value;
+    }
 
    
 }

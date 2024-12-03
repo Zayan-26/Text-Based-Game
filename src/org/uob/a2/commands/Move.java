@@ -11,6 +11,19 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class Move extends Command {
+    public Move(String direction){
+        super(CommandType.GET, direction);
+    }
+
+    @Override
+    public String execute(GameState gameState){
+        return "execute method";
+    }
+
+    @Override
+    public String toString(){
+        return "The Command Type is MOVE and the target item is: " + this.value;
+    }
 
   
 }

@@ -12,6 +12,19 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class Status extends Command {
+    public Status(String topic){
+        super(CommandType.STATUS, topic);
+    }
+
+    @Override
+    public String execute(GameState gameState){
+        return "execute method";
+    }
+
+    @Override
+    public String toString(){
+        return "The Command Type is HELP and the target item is: " + this.value;
+    }
 
   
 }

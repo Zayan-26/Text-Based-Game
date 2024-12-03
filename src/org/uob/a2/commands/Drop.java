@@ -11,6 +11,34 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class Drop extends Command {
+    
+    public Drop(String item){
+        super(CommandType.DROP, item);
+    }
+
+    @Override
+    public String execute(GameState gameState){
+        if(gameState.getPlayer().hasItem(this.value)){
+            Item Item = gameState.getPlayer().getItem(this.value);
+            gameState.getPlayer().getInventory().remove(Item);
+            gameState.getMap().getCurrentRoom().addItem(Item);
+            return "You drop: " + this.value;
+        }
+        else if(gameState.getPlayer().hasEquipment(this.value)){
+            Equipment equipment= gameState.getPlayer().getEquipment(this.value);
+            gameState.getPlayer().getEquipment().remove(equipment);
+            gameState.getMap().getCurrentRoom().addEquipment(equipment);
+            return "You drop: " + this.value;
+        }
+        else{
+            return "You cannot drop " + this.value;
+        }
+    }
+
+    @Override
+    public String toString(){
+        return "The Command Type is DROP and the target item is: " + this.value;
+    }
 
    
 }

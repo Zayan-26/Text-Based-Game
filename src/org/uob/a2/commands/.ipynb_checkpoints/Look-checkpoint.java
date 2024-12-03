@@ -11,6 +11,19 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class Look extends Command {
+    public Look(String item){
+        super(CommandType.LOOK, item);
+    }
+
+    @Override
+    public String execute(GameState gameState){
+        return "execute method";
+    }
+
+    @Override
+    public String toString(){
+        return "The Command Type is LOOK and the target item is: " + this.value;
+    }
 
    
 }

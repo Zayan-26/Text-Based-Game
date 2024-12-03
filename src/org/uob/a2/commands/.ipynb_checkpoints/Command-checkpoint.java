@@ -14,6 +14,11 @@ public abstract class Command {
     public CommandType commandType;
     public String value;
 
+    public Command(CommandType commandType, String value){
+        this.commandType = commandType;
+        this.value = value;
+    }
+
     public Command(){}
 
     public abstract String execute(GameState gameState);
