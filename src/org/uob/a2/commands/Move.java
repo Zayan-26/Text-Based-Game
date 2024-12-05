@@ -17,8 +17,15 @@ public class Move extends Command {
 
     @Override
     public String execute(GameState gameState){
-        return "execute method";
+        if(gameState.getMap().getCurrentRoom().getExit(this.value) != null && !gameState.getMap().getCurrentRoom().getExit(this.value).getHidden()){
+            Exit n = gameState.getMap().getCurrentRoom().getExit(this.value);
+            gameState.getMap().setCurrentRoom(n.getNextRoom());
+                
+            return "Moving towards " + this.value + "\n";
+        }
+        return "No exit found in that direction.";
     }
+    
 
     @Override
     public String toString(){

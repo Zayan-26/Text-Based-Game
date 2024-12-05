@@ -149,6 +149,15 @@ public class Room extends GameObject {
         features.add(feature);
     }
 
+    public boolean hasFeature(String name){
+        for(Feature x : features){
+            if(x.getName().equals(name)){
+                return true;
+            }
+        }
+        return false;
+    }
+
     //all methods relating to equipment
     public ArrayList<Equipment> getEquipments(){
         return equipment;

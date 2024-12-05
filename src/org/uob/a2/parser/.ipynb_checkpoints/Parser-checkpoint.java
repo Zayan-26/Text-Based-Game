@@ -14,6 +14,7 @@ import org.uob.a2.commands.*;
  * </p>
  */
 public class Parser {
+    public Parser(){}
 
  
 }

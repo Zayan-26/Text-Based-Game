@@ -17,13 +17,70 @@ public class Look extends Command {
 
     @Override
     public String execute(GameState gameState){
-        return "execute method";
+        switch(this.value){
+            case "room":
+                String desc = gameState.getMap().getCurrentRoom().getDescription();
+                for(Item x: gameState.getMap().getCurrentRoom().getItems()){
+                    if(!x.getHidden()){
+                        desc += " ";
+                        desc += x.getDescription();
+                    }
+                }
+                for(Equipment x: gameState.getMap().getCurrentRoom().getEquipments()){
+                    if(!x.getHidden()){
+                        desc += " ";
+                        desc += x.getDescription();
+                    }
+                }
+                for(Feature x: gameState.getMap().getCurrentRoom().getFeatures()){
+                    if(!x.getHidden()){
+                        desc += " ";
+                        desc += x.getDescription();
+                    }
+                }
+                for(Exit x: gameState.getMap().getCurrentRoom().getExits()){
+                    if(!x.getHidden()){
+                        desc += " ";
+                        desc += x.getDescription();
+                    }
+                }
+                return desc;
+            case "exits":
+                String desc2 = "The available exits are:";
+                for(Exit x: gameState.getMap().getCurrentRoom().getExits()){
+                    if(!x.getHidden()){
+                        desc2 += " ";
+                        desc2 += x.getDescription();
+                    }
+                }
+                return desc2;
+            case "features":
+                String desc3 = "You also see:";
+                for(Feature x: gameState.getMap().getCurrentRoom().getFeatures()){
+                    if(!x.getHidden()){
+                        desc3 += " ";
+                        desc3 += x.getId();
+                    }
+                }
+                return desc3;
+            default:
+                if(gameState.getMap().getCurrentRoom().hasItem(this.value) && !gameState.getMap().getCurrentRoom().getItemByName(this.value).getHidden()){
+                    return gameState.getMap().getCurrentRoom().getItemByName(this.value).getDescription();  
+                }
+                else if(gameState.getMap().getCurrentRoom().hasEquipment(this.value) && !gameState.getMap().getCurrentRoom().getItemByName(this.value).getHidden()){
+                    return gameState.getMap().getCurrentRoom().getEquipmentByName(this.value).getDescription();
+                }
+                else if(gameState.getMap().getCurrentRoom().hasFeature(this.value) && !gameState.getMap().getCurrentRoom().getItemByName(this.value).getHidden()){
+                    return gameState.getMap().getCurrentRoom().getFeatureByName(this.value).getDescription(); 
+                }
+                else{
+                    return "";
+                }
+            }
     }
 
     @Override
     public String toString(){
         return "The Command Type is LOOK and the target item is: " + this.value;
     }
-
-   
 }

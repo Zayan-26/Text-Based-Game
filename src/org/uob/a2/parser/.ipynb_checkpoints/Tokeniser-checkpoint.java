@@ -11,6 +11,17 @@ import java.util.ArrayList;
  * </p>
  */
 public class Tokeniser {
+    public Tokeniser(){}
+
+    public String getTokens(){
+        return "filler";
+    }
+
+    public String sanitise(String s){
+        return "filler";
+    }
+
+    public void tokenise(String s){}
 
    
 }

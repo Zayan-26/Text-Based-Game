@@ -9,6 +9,21 @@ package org.uob.a2.parser;
  * </p>
  */
 public class Token {
+    public Token(TokenType tokenType,
+ String value){}
+
+    public Token(TokenType tokenType){}
+
+
+    public String getTokenType(){
+        return "filler";
+    }
+
+    public String getValue(){
+        return "filler";
+    }
+
+    
 
    
 }
