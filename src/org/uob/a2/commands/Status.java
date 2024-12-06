@@ -18,7 +18,39 @@ public class Status extends Command {
 
     @Override
     public String execute(GameState gameState){
-        return "execute method";
+        switch(this.value){
+            case("inventory"):
+                String inventory = "status inventory:\n";
+                inventory += "You have the following items:\n";
+                for(Item x: gameState.getPlayer().getInventory())
+                    inventory += "- " + x.getName() + "\n";
+                inventory += "You have the following equipment:\n";
+                for(Equipment x: gameState.getPlayer().getEquipment())
+                    inventory += "- " + x.getName() + "\n";     
+                return inventory;
+            case("player"):
+                String player = "status player:\n";
+                player += "Player Name: ";
+                player += gameState.getPlayer().getName() + "\n";
+                player += "Inventory:\n";
+                for(Item x: gameState.getPlayer().getInventory())
+                    player += "- " + x.getDescription() + "\n";
+                for(Equipment x: gameState.getPlayer().getEquipment())
+                    player += "- " + x.getDescription() + "\n";
+                return player;
+            default:
+                if(gameState.getPlayer().hasItem(this.value)){
+                    Item item = gameState.getPlayer().getItem(this.value);
+                    return item.getDescription();
+                }
+                else if(gameState.getPlayer().hasEquipment(this.value)){
+                    Equipment equipment = gameState.getPlayer().getEquipment(this.value);
+                    return equipment.getDescription();
+                }
+                else{
+                    return "";
+                }
+        }
     }
 
     @Override

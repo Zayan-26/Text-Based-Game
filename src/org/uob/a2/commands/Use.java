@@ -20,13 +20,31 @@ public class Use extends Command {
 
     @Override
     public String execute(GameState gameState){
-        return "execute method";
+        // starting with checks, player has equipment, room has equipment
+        if(gameState.getPlayer().hasEquipment(this.equipmentName)){
+            Equipment equipment = gameState.getPlayer().getEquipment(this.equipmentName);
+            GameObject target = null;
+            for(GameObject x: gameState.getMap().getCurrentRoom().getAll()){
+                if(this.value.equals(x.getName())){
+                    target = x;
+                }
+            }
+        if(equipment.getUseInformation().getTarget().equals(target.getId())){
+                if(!equipment.getUseInformation().isUsed()){
+                    equipment.getUseInformation().setUsed(false);
+                    String result = equipment.getUseInformation().getMessage();
+                    return result;
+                }
+                return "You have already used " + this.equipmentName;
+            }
+            return "Invalid use target: " + this.value;
+        }
+        return "You do not have " + this.equipmentName;
     }
 
     @Override
     public String toString(){
         return "The Command Type is USE and the target item is: " + this.value;
     }
-
-  
 }
+
