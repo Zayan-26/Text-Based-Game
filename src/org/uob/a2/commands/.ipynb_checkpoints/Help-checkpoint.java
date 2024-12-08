@@ -24,17 +24,17 @@ public class Help extends Command {
         
         switch(this.value){
             case "move":
-                return "MOVE command: Use the 'move' command followed by a direction.";
+                return "MOVE Command: Use the 'move' command followed by a direction.";
             case "look":
-                return "LOOK command: Use the 'look' command followed up one of the following:\n'room' to display the room description and all visible objects.\n'exits' to list the visible exits in the room.\n'features' to list additional visible features in the room.\nAny item, feature, or equipment name to display a description of that object.";
+                return "LOOK Command: Use the 'look' command followed up one of the following:\n'room' to display the room description and all visible objects.\n'exits' to list the visible exits in the room.\n'features' to list additional visible features in the room.\nAny item, feature, or equipment name to display a description of that object.";
             case "get":
-                return "GET command: Use the 'get' command followed by the item or equipment you wish to pick up.";
+                return "GET Command: Use the 'get' command followed by the item or equipment you wish to pick up.";
             case "use":
-                return "USE command: Use the 'use' command followed up by the name of the equipment to be used.";
+                return "USE Command: Use the 'use' command followed up by the name of the equipment to be used.";
             case "status":
-                return "STATUS command: Use the 'status' command followed up the topic to retrieve the status for which can be inventory, player or an item name.";
+                return "STATUS Command: Use the 'status' command followed up the topic to retrieve the status for which can be inventory, player or an item name.";
             case "quit":
-                return "QUIT command: Use the 'quit' command to quit the game.";
+                return "QUIT Command: Use the 'quit' command to quit the game.";
             default:
                 return "No help available for the topic: " + this.value;
         }
@@ -42,7 +42,7 @@ public class Help extends Command {
 
     @Override
     public String toString(){
-        return "The Command Type is HELP and the target item is: " + this.value;
+        return "The Command Type is HELP and the target topic is: " + this.value;
     }
 
   

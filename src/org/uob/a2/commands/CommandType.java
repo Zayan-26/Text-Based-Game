@@ -48,39 +48,5 @@ public enum CommandType {
      */
     QUIT,
 
-    /*
-    public static CommandType[] values(){
-        CommandType[] values = {CommandType.MOVE, CommandType.USE, CommandType.GET, CommandType.DROP, CommandType.LOOK, CommandType.STATUS, CommandType.HELP, CommandType.QUIT};
-    
-        return values;
-    }
 
-    public static CommandType valueOf(String name) throws IllegalArgumentException, NullPointerException {
-        if(name == null){
-            throw new NullPointerException("name cannot be null.");
-        }
-        
-        switch(name){
-            case "MOVE":
-                return CommandType.MOVE;
-            case "USE":
-                return CommandType.USE;
-            case "GET":
-                return CommandType.GET;
-            case "DROP":
-                return CommandType.DROP;
-            case "LOOK":
-                return CommandType.LOOK;
-            case "STATUS":
-                return CommandType.STATUS;
-            case "HELP":
-                return CommandType.HELP;
-            case "QUIT":
-                return CommandType.QUIT;
-            default:
-                throw new IllegalArgumentException("Invalid name given: " + name);
-        
-        }  
-    }
-    */
 }

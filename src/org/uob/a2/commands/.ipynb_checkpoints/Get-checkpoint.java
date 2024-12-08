@@ -18,7 +18,10 @@ public class Get extends Command {
 
     @Override
     public String execute(GameState gameState){
-        if(gameState.getMap().getCurrentRoom().hasItem(this.value)){
+        if(gameState.getPlayer().hasItem(this.value) || gameState.getPlayer().hasEquipment(this.value)){
+            return "You already have " + this.value;
+        }
+        else if(gameState.getMap().getCurrentRoom().hasItem(this.value) && !gameState.getPlayer().hasItem(this.value)){
             Item object = gameState.getMap().getCurrentRoom().getItemByName(this.value);
             gameState.getPlayer().addItem(object);
             gameState.getMap().getCurrentRoom().getItems().remove(object);
@@ -29,9 +32,6 @@ public class Get extends Command {
             gameState.getPlayer().addEquipment(equipment);
             gameState.getMap().getCurrentRoom().getEquipments().remove(equipment);
             return "You pick up: " + this.value;
-        }
-        else if(gameState.getPlayer().hasItem(this.value) || gameState.getPlayer().hasEquipment(this.value)){
-            return "You already have " + this.value;
         }
         else{
             return "No " + this.value + " to get.";

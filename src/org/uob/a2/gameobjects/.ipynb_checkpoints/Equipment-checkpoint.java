@@ -28,6 +28,7 @@ public class Equipment extends GameObject implements Usable {
     }
 
     public String use(GameObject target, GameState gameState){
-        return this.useInformation.getResult();
+        gameState.getMap().getCurrentRoom().getItem(this.useInformation.getResult()).setHidden(false);
+        return this.useInformation.getMessage();
     }
 }

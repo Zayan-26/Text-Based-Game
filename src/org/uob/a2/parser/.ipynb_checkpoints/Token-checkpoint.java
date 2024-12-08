@@ -9,18 +9,26 @@ package org.uob.a2.parser;
  * </p>
  */
 public class Token {
-    public Token(TokenType tokenType,
- String value){}
+    private TokenType tokenType;
+    private String value;
+    
+    public Token(TokenType tokenType, String value){
+        this.tokenType = tokenType;
+        this.value = value;
+    }
 
-    public Token(TokenType tokenType){}
+    public Token(TokenType tokenType){
+        this.tokenType = tokenType;
+        this.value = null;
+    }
 
 
-    public String getTokenType(){
-        return "filler";
+    public TokenType getTokenType(){
+        return this.tokenType;
     }
 
     public String getValue(){
-        return "filler";
+        return this.value;
     }
 
     

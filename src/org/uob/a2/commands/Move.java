@@ -12,7 +12,7 @@ import org.uob.a2.gameobjects.*;
  */
 public class Move extends Command {
     public Move(String direction){
-        super(CommandType.GET, direction);
+        super(CommandType.MOVE, direction);
     }
 
     @Override

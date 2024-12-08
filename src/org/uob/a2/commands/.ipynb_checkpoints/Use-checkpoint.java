@@ -31,7 +31,7 @@ public class Use extends Command {
             }
         if(equipment.getUseInformation().getTarget().equals(target.getId())){
                 if(!equipment.getUseInformation().isUsed()){
-                    equipment.getUseInformation().setUsed(false);
+                    equipment.getUseInformation().setUsed(true);
                     String result = equipment.getUseInformation().getMessage();
                     return result;
                 }
@@ -44,7 +44,7 @@ public class Use extends Command {
 
     @Override
     public String toString(){
-        return "The Command Type is USE and the target item is: " + this.value;
+        return "The Command Type is USE and is attempting to use equipment on target: " + this.equipment + " on " + this.value;
     }
 }
 
