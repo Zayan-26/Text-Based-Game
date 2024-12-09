@@ -17,8 +17,7 @@ import org.uob.a2.gameobjects.*;
 public class GameStateFileParser {
     public GameStateFileParser(){}
 
-    public static GameState parse(String filename){
-
+    public static void parse(String filename){
     }
 
    
