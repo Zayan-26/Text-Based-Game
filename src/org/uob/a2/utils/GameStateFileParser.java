@@ -41,11 +41,11 @@ public class GameStateFileParser {
             for(String s: strings){
                 //getting the player name
                 if(s.startsWith("player")){
-                    name = s.replaceAll("player:", "");
+                    name = s.replaceAll("player:", "").trim();
                 }
                 //getting the room, assigning it to present room and adding it to room list
-                if(s.startsWith("room") && !s.contains("map")){
-                    String object = s.replaceAll("room:", "");
+                if(s.startsWith("room")){
+                    String object = s.replaceAll("room:", "").trim();
                     String[] info = object.split("\\,");
                     boolean hidden = false;
                     if(info[3].equals("true")){
@@ -57,7 +57,7 @@ public class GameStateFileParser {
                 }
                 //adding an item to the present room
                 if(s.startsWith("item")){
-                    String itemString = s.replaceAll("item:", "");
+                    String itemString = s.replaceAll("item:", "").trim();
                     String[] itemInfo = itemString.split("\\,");
                     boolean hidden = false;
                     if(itemInfo[3].equals("true")){
@@ -70,7 +70,7 @@ public class GameStateFileParser {
                 }
                 //adding a feature to the present room
                 if(s.startsWith("container")){
-                    String containerString = s.replaceAll("container:", "");
+                    String containerString = s.replaceAll("container:", "").trim();
                     boolean hidden = false;
                     String[] containerInfo = containerString.split("\\,");
                     if(containerInfo[3].equals("true")){
@@ -83,7 +83,7 @@ public class GameStateFileParser {
                 }
                 //adding an exit to the present room
                 if(s.startsWith("exit")){
-                    String exitString = s.replaceAll("exit:", "");
+                    String exitString = s.replaceAll("exit:", "").trim();
                     boolean hidden = false;
                     String[] exitInfo = exitString.split("\\,");
                     if(exitInfo[4].equals("true")){
@@ -96,7 +96,7 @@ public class GameStateFileParser {
                 }
                 //adding an equipment to the present room
                 if(s.startsWith("equipment")){
-                    String equipmentString = s.replaceAll("equipment:", "");
+                    String equipmentString = s.replaceAll("equipment:", "").trim();
                     boolean hidden = false;
                     String[] equipmentInfo = equipmentString.split("\\,");
                     if(equipmentInfo[3].equals("true")){
@@ -114,6 +114,7 @@ public class GameStateFileParser {
             for(Room room: rooms){
                 map.addRoom(room);
             }
+            
             //assigns current room after rooms list is complete
             if(strings.get(1).contains("map")){
                 String cr = strings.get(1).replaceAll("map:", "");

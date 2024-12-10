@@ -38,6 +38,10 @@ public class Status extends Command {
                 for(Equipment x: gameState.getPlayer().getEquipment())
                     player += "- " + x.getDescription() + "\n";
                 return player;
+            case("map"):
+                return "";
+            case("score"):
+                
             default:
                 if(gameState.getPlayer().hasItem(this.value)){
                     Item item = gameState.getPlayer().getItem(this.value);

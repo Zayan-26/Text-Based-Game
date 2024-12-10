@@ -52,6 +52,10 @@ public class Parser {
                 Quit quit = new Quit();
                 return quit;
             }
+            else if(tokens.get(0).getTokenType() == TokenType.COMBINE){
+                Combine combine = new Combine(tokens.get(1).getValue(), tokens.get(2).getValue(), tokens.get(3).getValue());
+                return combine;
+            }
             else{
                 String target = null;
                 for(int i=2; i < tokens.size(); i++){

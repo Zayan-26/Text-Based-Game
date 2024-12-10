@@ -64,6 +64,8 @@ public enum TokenType {
      */
     PREPOSITION,
 
+    COMBINE,
+
     /**
      * Represents the end of a line or command.
      */

@@ -35,6 +35,15 @@ public class Use extends Command {
             else if(equipment.getUseInformation().getTarget().equals(target_object.getId()) ){
                     if(!equipment.getUseInformation().isUsed()){
                         equipment.getUseInformation().setUsed(true);
+                        GameObject resulted = null;
+                        for(GameObject x: gameState.getMap().getCurrentRoom().getAll()){
+                            if(this.value.equals(x.getName())){
+                                resulted = x;
+                            }
+                        }
+                        if(resulted != null){
+                            resulted.setHidden(false);
+                        }
                         String result = equipment.getUseInformation().getMessage();
                         return result;
                     }

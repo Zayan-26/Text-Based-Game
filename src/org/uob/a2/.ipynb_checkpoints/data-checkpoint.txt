@@ -1,0 +1,76 @@
+player:Zayan
+map:outside
+    room:outside,Outside,You are in open area near an abandoned house.,false,
+        equipment:axe,Axe,A sharp axe that you have made. It could be used to open an exit to the place you need to go.,true,break,houseExit,houseExit,You break down the barred up door of the abandoned house.
+        item:axe2,Sharp stone, A oddly sharp stone that seems like it could be used for a weapon...,false
+        item:axe1,Branch,A thick branch that could possibly be used to make something useful...,false
+        exit:shedExit,North,A small run down shed to the north,shed,false
+        exit:houseExit,East,The only house in the barren area. Possibly containing what you may be looking for.,house,true
+    room:hallway1
+        equipment:
+        item:
+        container:
+        exit:
+    room:hallway2
+        equipment:
+        item:
+        container:
+        exit:
+    room:hallway3
+        equipment:
+        item:
+        container:
+        exit:
+    room:house
+        equipment:
+        item:
+        container:
+        exit:
+    room:kitchen
+        equipment:
+        item:
+        container:
+        exit:
+    room:lounge
+        equipment:
+        item:
+        container:
+        exit:
+    room:storage
+        equipment:
+        item:
+        container:
+        exit:
+    room:nursery
+        equipment:
+        item:
+        container:
+        exit:
+    room:theatre
+        equipment:
+        item:
+        container:
+        exit:
+    room:bedroom
+        equipment:
+        item:
+        container:
+        exit:
+    room:bathroom
+        equipment:
+        item:
+        container:
+        exit:
+    room:study
+        equipment:
+        item:
+        container:
+        exit:
+    room:vault
+        equipment:
+        item:
+        container:
+        exit:
+
+
+

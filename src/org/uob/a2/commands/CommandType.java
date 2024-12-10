@@ -48,5 +48,8 @@ public enum CommandType {
      */
     QUIT,
 
+    
+    COMBINE,
+
 
 }
