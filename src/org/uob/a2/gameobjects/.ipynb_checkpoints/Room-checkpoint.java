@@ -122,6 +122,7 @@ public class Room extends GameObject {
         return false;
     }
     
+    
     //all methods relating to features
     public Feature getFeatureByName(String name){
         for(Feature x : features){

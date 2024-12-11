@@ -27,13 +27,13 @@ public class Combine extends Command {
         if(gameState.getPlayer().hasItem(this.value) && gameState.getPlayer().hasItem(this.item2)){
             Item first = gameState.getPlayer().getItem(this.value);
             Item second = gameState.getPlayer().getItem(this.item2);
-            if(first.getId().equals("axe1") && second.getId().equals("axe2")){
+            if(first.getId().equals("branch") && second.getId().equals("stone") || first.getId().equals("stone") && second.getId().equals("branch")){
                 if(gameState.getMap().getCurrentRoom().getId().equals("outside")){
                     gameState.getPlayer().getInventory().remove(first);
                     gameState.getPlayer().getInventory().remove(second);
                     gameState.getMap().getCurrentRoom().getEquipment("axe").setHidden(false);
                     gameState.getPlayer().addPuzzle();
-                    return "You have created a piece of equipment! Try looking in the cuurent room.";
+                    return "You have created a piece of equipment! Try looking in the curent room.";
                 }
                 return "Try combining items in a different room.";
             }
@@ -46,15 +46,15 @@ public class Combine extends Command {
                 Item second = gameState.getPlayer().getItem(this.item2); 
                 Item third = gameState.getPlayer().getItem(this.item3);
                 Item fourth = gameState.getPlayer().getItem(this.item4);
-                if(first.getId().equals("k1") && second.getId().equals("k2") && third.getId().equals("k3") && fourth.getId().equals("k4")){
+                if(first.getId().equals("shard1") && second.getId().equals("shard2") && third.getId().equals("shard3") && fourth.getId().equals("shard4")){
                     if(gameState.getMap().getCurrentRoom().getId().equals("vault")){
                         gameState.getPlayer().getInventory().remove(first);
                         gameState.getPlayer().getInventory().remove(second);
                         gameState.getPlayer().getInventory().remove(third);
                         gameState.getPlayer().getInventory().remove(fourth);
-                        gameState.getMap().getCurrentRoom().getEquipment("m1").setHidden(false);
+                        gameState.getMap().getCurrentRoom().getEquipment("MasterKey").setHidden(false);
                         gameState.getPlayer().addPuzzle();
-                        return "You have created a piece of equipment! Try looking in the cuurent room.";
+                        return "You have created a piece of equipment! Try looking in the curent room.";
                     }
                     return "Try combining items in a different room.";
                 }

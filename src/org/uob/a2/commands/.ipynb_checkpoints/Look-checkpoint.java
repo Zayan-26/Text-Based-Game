@@ -19,29 +19,38 @@ public class Look extends Command {
     public String execute(GameState gameState){
         switch(this.value){
             case "room":
-                String desc = gameState.getMap().getCurrentRoom().getDescription();
+                String desc = "Description: " + gameState.getMap().getCurrentRoom().getDescription() + "\n";
+                desc += "Items: ";
                 for(Item x: gameState.getMap().getCurrentRoom().getItems()){
                     if(!x.getHidden()){
                         desc += " ";
                         desc += x.getDescription();
+                        desc += "\n";
                     }
                 }
+                desc += "Equipment: ";
                 for(Equipment x: gameState.getMap().getCurrentRoom().getEquipments()){
                     if(!x.getHidden()){
                         desc += " ";
                         desc += x.getDescription();
+                        desc += "\n";
                     }
                 }
+                desc += "Features: ";
                 for(Feature x: gameState.getMap().getCurrentRoom().getFeatures()){
                     if(!x.getHidden()){
                         desc += " ";
                         desc += x.getDescription();
+                        desc += "\n";
                     }
                 }
+                desc += "\n";
+                desc += "Exits: ";
                 for(Exit x: gameState.getMap().getCurrentRoom().getExits()){
                     if(!x.getHidden()){
                         desc += " ";
                         desc += x.getDescription();
+                        desc += "\n";
                     }
                 }
                 return desc;
@@ -51,6 +60,7 @@ public class Look extends Command {
                     if(!x.getHidden()){
                         desc2 += " ";
                         desc2 += x.getDescription();
+                        desc2 += "\n";
                     }
                 }
                 return desc2;
@@ -60,6 +70,7 @@ public class Look extends Command {
                     if(!x.getHidden()){
                         desc3 += " ";
                         desc3 += x.getId();
+                        desc3 += "\n";
                     }
                 }
                 return desc3;
