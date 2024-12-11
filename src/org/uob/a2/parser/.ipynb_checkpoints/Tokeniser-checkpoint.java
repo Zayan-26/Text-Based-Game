@@ -21,11 +21,6 @@ public class Tokeniser {
         return tokens;
     }
 
-    public String sanitise(String s){
-        String sanitise = s.trim().replaceAll("\s+", " ").toLowerCase();
-        return sanitise;
-    }
-
     public void tokenise(String s){
         String[] tokens = s.split("\s");
         Token end = new Token(TokenType.EOL);
@@ -75,6 +70,14 @@ public class Tokeniser {
                     Token using = new Token(TokenType.PREPOSITION, word);
                     this.tokens.add(using);
                     break;
+                case("combine"):
+                    Token combine = new Token(TokenType.COMBINE);
+                    this.tokens.add(combine);
+                    break;
+                case("hint"):
+                    Token hint = new Token(TokenType.HINT);
+                    this.tokens.add(hint);
+                    break;
                 default:
                     Token var = new Token(TokenType.VAR, word);
                     this.tokens.add(var);   
@@ -82,6 +85,11 @@ public class Tokeniser {
             }
         }
         this.tokens.add(end);
+    }
+
+    public String sanitise(String s){
+        String sanitise = s.trim().replaceAll("\s+", " ").toLowerCase();
+        return sanitise;
     }
 
    

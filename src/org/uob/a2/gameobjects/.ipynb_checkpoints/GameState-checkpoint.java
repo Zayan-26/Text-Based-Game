@@ -11,15 +11,22 @@ package org.uob.a2.gameobjects;
 public class GameState {
     private Map map;
     private Player player;
+    private int score;
 
     public GameState(){
         this.map = null;
         this.player = null;
+        this.score = 15;
     }
 
     public GameState(Map map, Player player){
         this.map = map;
         this.player = player;
+    }
+
+    public int getScore(){
+        int score = this.score - this.map.getRoomsVisited() + (10*this.player.getPuzzles());
+        return score;
     }
 
     public Map getMap(){

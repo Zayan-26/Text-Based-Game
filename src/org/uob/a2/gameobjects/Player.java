@@ -14,14 +14,23 @@ public class Player {
     private String name;
     private ArrayList<Item> inventory;
     private ArrayList<Equipment> equipment;
+    private int puzzles;
 
     public Player(String name){
         this.name = name;
         this.inventory = new ArrayList<>();
         this.equipment = new ArrayList<>();
+        this.puzzles = 0;
+    }
+
+    public int getPuzzles(){
+        return this.puzzles;
+    }
+
+    public void addPuzzle(){
+        this.puzzles++;
     }
    
-
     public String getName(){
         return this.name;
     }

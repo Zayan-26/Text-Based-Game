@@ -51,5 +51,7 @@ public enum CommandType {
     
     COMBINE,
 
+    HINT,
+
 
 }

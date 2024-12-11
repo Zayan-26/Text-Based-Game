@@ -17,13 +17,87 @@ import org.uob.a2.utils.*;
 public class Map {
     private ArrayList<Room> rooms;
     private Room currentRoom;
+    private int roomsVisited;
+    private char[][] outside;
+    private char[][] floor1;
+    private char[][] floor2;
+    final private char empty = '.';
 
 
     public Map(){
         this.rooms = new ArrayList<>();
+        this.roomsVisited = -1;
+
+        this.outside = new char[3][3];
+        this.floor1 = new char[3][3];
+        this.floor2 = new char[3][3];
+
+        for(int i = 0; i<3; i++){
+            for(int j=0; j<3; j++){
+                outside[i][j] = empty;
+                floor1[i][j] = empty;
+                floor2[i][j] = empty;
+            }
+        }
+        outside[1][0] = 'S';
+        outside[2][1] = 'H';
+
+        floor1[0][2] = 'K';
+        floor1[0][1] = 'S';
+        floor1[2][2] = 'L';
+        floor1[2][1] = 'N';
+        floor1[0][0] = '^';
+        floor1[1][0] = '^';
+        floor1[2][0] = '^';
+
+        floor1[0][2] = 'T';
+        floor1[0][1] = 'S';
+        floor1[2][2] = 'B';
+        floor1[2][1] = 'N';
+        floor1[1][0] = '*';
+        
+    
+    }
+
+    public String displayOutside(){
+        String mapDisplay = "";
+        for(int i = 0; i<3; i++){
+            for(int j=0; j<3; j++){
+                mapDisplay += outside[i][j];
+            }
+            mapDisplay += "\n";
+        }
+        return mapDisplay;
+    }
+
+    public String displayFloor1(){
+        String mapDisplay = "";
+        for(int i = 0; i<3; i++){
+            for(int j=0; j<3; j++){
+                mapDisplay += floor1[i][j];
+            }
+            mapDisplay += "\n";
+        }
+        return mapDisplay;
+    }
+    
+    public String displayFloor2(){
+        String mapDisplay = "";
+        for(int i = 0; i<3; i++){
+            for(int j=0; j<3; j++){
+                mapDisplay += floor2[i][j];
+            }
+            mapDisplay += "\n";
+        }
+        return mapDisplay;
+    }
+
+    public int getRoomsVisited(){
+        return this.roomsVisited;
     }
 
     public Room getCurrentRoom(){
+        roomsVisited++;
         return this.currentRoom;
     }
 

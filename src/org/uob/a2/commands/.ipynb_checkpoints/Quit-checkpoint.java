@@ -11,9 +11,7 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class Quit extends Command {
-    public Quit(){
-       
-    }
+    public Quit(){}
 
     @Override
     public String execute(GameState gameState){

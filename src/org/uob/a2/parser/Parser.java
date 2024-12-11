@@ -53,8 +53,15 @@ public class Parser {
                 return quit;
             }
             else if(tokens.get(0).getTokenType() == TokenType.COMBINE){
-                Combine combine = new Combine(tokens.get(1).getValue(), tokens.get(2).getValue(), tokens.get(3).getValue());
+                if(tokens.size() == 4){
+                Combine combine = new Combine(tokens.get(1).getValue(), tokens.get(2).getValue());
+                }
+                Combine combine = new Combine(tokens.get(1).getValue(), tokens.get(2).getValue(), tokens.get(3).getValue(), tokens.get(4).getValue());
                 return combine;
+            }
+            else if(tokens.get(0).getTokenType() == TokenType.HINT){
+                Hint hint = new Hint();
+                return hint;
             }
             else{
                 String target = null;

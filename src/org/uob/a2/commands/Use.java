@@ -43,9 +43,13 @@ public class Use extends Command {
                         }
                         if(resulted != null){
                             resulted.setHidden(false);
+                            gameState.getPlayer().addPuzzle();
+                            String result = equipment.getUseInformation().getMessage();
+                            return result;
                         }
-                        String result = equipment.getUseInformation().getMessage();
-                        return result;
+                        //String result = equipment.getUseInformation().getMessage();
+                        //return result;
+                        return this.value + " does not exist";
                     }
                     return "You have already used " + this.equipmentName;
                 }

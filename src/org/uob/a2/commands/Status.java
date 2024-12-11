@@ -39,9 +39,16 @@ public class Status extends Command {
                     player += "- " + x.getDescription() + "\n";
                 return player;
             case("map"):
-                return "";
+                String roomName = gameState.getMap().getCurrentRoom().getId();
+                if(roomName.equals("outside")){
+                    return gameState.getMap().displayOutside();
+                }
+                else if(roomName.equals("nursery") || roomName.equals("kitchen") || roomName.equals("lounge") || roomName.equals("storage") || roomName.equals("house") || roomName.equals("hallway1")){
+                    return gameState.getMap().displayFloor1();
+                }
+                return gameState.getMap().displayFloor2();
             case("score"):
-                
+                return "Score: " + String.valueOf(gameState.getScore());
             default:
                 if(gameState.getPlayer().hasItem(this.value)){
                     Item item = gameState.getPlayer().getItem(this.value);
