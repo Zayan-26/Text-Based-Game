@@ -15,12 +15,22 @@ public class Player {
     private ArrayList<Item> inventory;
     private ArrayList<Equipment> equipment;
     private int puzzles;
+    private boolean active;
 
     public Player(String name){
         this.name = name;
         this.inventory = new ArrayList<>();
         this.equipment = new ArrayList<>();
         this.puzzles = 0;
+        this.active = true;
+    }
+
+    public boolean isActive(){
+        return this.active;
+    }
+
+    public void setActive(boolean state){
+        this.active = state;
     }
 
     public int getPuzzles(){

@@ -1,6 +1,7 @@
 package org.uob.a2;
 
 import java.util.Scanner;
+import java.io.*;
 
 import org.uob.a2.commands.*;
 import org.uob.a2.gameobjects.*;
@@ -15,5 +16,23 @@ import org.uob.a2.utils.*;
  * </p>
  */
 public class Game {
+    public static void main(String[] args) throws FileNotFoundException, IOException, CommandErrorException{
+        Scanner scanner = new Scanner(System.in);
 
+        Tokeniser tokeniser = new Tokeniser();
+        Parser parser = new Parser();
+
+        //file setup
+        File file = new File("/jupyter/work/CourseWork/zma407/src/org/uob/a2/data.txt");
+        GameState gameState = GameStateFileParser.parse("/jupyter/work/CourseWork/zma407/src/org/uob/a2/data.txt");
+
+        
+        while(gameState.getPlayer().isActive()){
+        String input = scanner.nextLine();
+        tokeniser.tokenise(tokeniser.sanitise(input));
+        System.out.println(parser.parse(tokeniser.getTokens()).execute(gameState));
+        tokeniser.clear();
+        }
+
+    }
 }

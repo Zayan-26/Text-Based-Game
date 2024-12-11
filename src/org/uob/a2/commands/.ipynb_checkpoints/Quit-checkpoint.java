@@ -15,7 +15,9 @@ public class Quit extends Command {
 
     @Override
     public String execute(GameState gameState){
+        gameState.getPlayer().setActive(false);
         String quit = "Game over:\n";
+        quit += "Score: " + gameState.getScore() + "\n";
         quit += "Player Name: ";
         quit += gameState.getPlayer().getName() + "\n";
         quit += "Inventory:\n";

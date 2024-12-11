@@ -87,6 +87,10 @@ public class Tokeniser {
         this.tokens.add(end);
     }
 
+    public void clear(){
+        this.tokens.clear();
+    }
+
     public String sanitise(String s){
         String sanitise = s.trim().replaceAll("\s+", " ").toLowerCase();
         return sanitise;

@@ -40,11 +40,11 @@ public class GameStateFileParser {
 
             for(String s: strings){
                 //getting the player name
-                if(s.startsWith("player")){
+                if(s.trim().startsWith("player")){
                     name = s.replaceAll("player:", "").trim();
                 }
                 //getting the room, assigning it to present room and adding it to room list
-                if(s.startsWith("room")){
+                if(s.trim().startsWith("room")){
                     String object = s.replaceAll("room:", "").trim();
                     String[] info = object.split("\\,");
                     boolean hidden = false;
@@ -56,7 +56,7 @@ public class GameStateFileParser {
                     rooms.add(presentRoom);
                 }
                 //adding an item to the present room
-                if(s.startsWith("item")){
+                if(s.trim().startsWith("item")){
                     String itemString = s.replaceAll("item:", "").trim();
                     String[] itemInfo = itemString.split("\\,");
                     boolean hidden = false;
@@ -69,7 +69,7 @@ public class GameStateFileParser {
                     }
                 }
                 //adding a feature to the present room
-                if(s.startsWith("container")){
+                if(s.trim().startsWith("container")){
                     String containerString = s.replaceAll("container:", "").trim();
                     boolean hidden = false;
                     String[] containerInfo = containerString.split("\\,");
@@ -82,7 +82,7 @@ public class GameStateFileParser {
                     }
                 }
                 //adding an exit to the present room
-                if(s.startsWith("exit")){
+                if(s.trim().startsWith("exit")){
                     String exitString = s.replaceAll("exit:", "").trim();
                     boolean hidden = false;
                     String[] exitInfo = exitString.split("\\,");
@@ -95,7 +95,7 @@ public class GameStateFileParser {
                     }   
                 }
                 //adding an equipment to the present room
-                if(s.startsWith("equipment")){
+                if(s.trim().startsWith("equipment")){
                     String equipmentString = s.replaceAll("equipment:", "").trim();
                     boolean hidden = false;
                     String[] equipmentInfo = equipmentString.split("\\,");

@@ -9,12 +9,14 @@ map:outside
     room:shed,Shed,A small run down shed to the north,false
         item:axe2,Stone,A sharp stone head that seems like it could be used for a weapon...,true
         container:toolbox,Tool Box,A locked toolbox that could possess something useful,false
-        exit:south,Outside Exit,An exit back outside.,false
+        exit:south,Outside Exit,An exit back outside.,outside,false
     room:hallway1,First Hallway,A hallway on the first floor of the house,false
         exit:east,Nursery Exit,An east exit to the nursery,nursery,false
         exit:west,Storage Exit,A west exit to the storage room.,storage,false
         exit:north,Hallway2 Exit,A set of stairs north taking you to the hallway on the second floor.,hallway2,false
+        exit:south,Start Exit,A south exit taking you to the start of the corridor.,house,false
     room:hallway2,Second Hallway,A hallway on the second floor of the house,false
+        exit:north,Hallway Exit,A north exit taking you up the corridor,hallway3,false
         exit:east,Bedroom Exit,An east exit to the bedroom.,bedroom,false
         exit:west,Theatre Exit,A west exit to the theatre.,theatre,false
         exit:south,Hallway1 Exit,A south exit to take to the second part of the hallway,hallway3,false
@@ -22,40 +24,41 @@ map:outside
         equipment:m1,Master Key,A master key that unlocks a very important room.,true,open,vault,vault,You open the vault.
         exit:east,Bathroom Exit,An east exit leading to the bathroom,bathroom,false
         exit:west,Study Exit,A west exit leading to the study,study,false
-        exit:north,Vault Exit,A north exit leading you the vault,false
+        exit:north,Vault Exit,A north exit leading you the vault,vault,false
+        exit:south,Hallway Exit,A south exit leading you down the hallway,hallway2,false
     room:house,House,The only house in the barren area ot the east. Possibly containing what you may be looking for...,true
         exit:east,Lounge Exit,An east exit leading to the lounge.,lounge,false
         exit:west,Kitchen Exit,A west exit leading to the kitchen.,kitchen,false
         exit:north,Hallway1 Exit,A north exit leading to hallway.,hallway1,false
     room:kitchen,Kitchen,What seems to be the remains of an old kitchen.,false
-        exit:east,Kitchen Exit,An east exit back to the hallway,false
+        exit:east,Kitchen Exit,An east exit back to the hallway,house,false
     room:lounge,Lounge,An old lounge that only has a barely standing sofa and cracked tile floor.,false
         item:k1,shard1,A part of what seems to be an important key.,false
         container:sofa,sofa,A old abandoned sofa.,false
-        exit:west,Lounge Exit,An west exit back to the hallway,false
+        exit:west,Lounge Exit,An west exit back to the hallway,house,false
     room:storage,Storage,A barren rooom that seems to have been used to store things. There are boxes scattered across the room.,false
         item:k2,shard2,A part of what seems to be an important key.,false
         container:box1,Small box,A small box that was used to store items.,false
         container:box2,Large box,A large box that was used to store items.,false
-        exit:east,Storage Exit,An east exit back to the hallway,false
+        exit:east,Storage Exit,An east exit back to the hallway,hallway1,false
     room:nursery,Nursery,A colourful room that was used by the children who used to live here long ago. A chest lies against the wall.,false
         item:k3,shard3,A part of what seems to be an important key.,false
         container:toybox,Toy box,A toy box that was used to store childrens toys.,false
-        exit:west,Nursery Exit,An west exit back to the hallway,false
+        exit:west,Nursery Exit,An west exit back to the hallway,hallway1,false
     room:theatre,Theatre,A theatre room that used ot be functioning but there is only a large screen that is left.,false
-        exit:east,Theatre Exit,An east exit back to the hallway,false
+        exit:east,Theatre Exit,An east exit back to the hallway,hallway2,false
     room:bedroom,Bedroom,The room where the family used to sleep but now abandoned.,false
-        container:bed,Bed,What is left of a king sized bed.,false   
-        exit:west,Bedroom Exit,An west exit back to the hallway,false
+        container:bed,Bed,What is left of a king sized bed.,hallway2,false   
+        exit:west,Bedroom Exit,An west exit back to the hallway,hallway2,false
     room:bathroom,Bathroom,A heavily aged bathroom that has nothing but broken tiles and mould.,false
-        exit:west,Bedroom Exit,An west exit back to the hallway,false
-    room:study,Study,A plain room that appears to have used by the worker of the household. A single desk stands in the center of the room.,false
+        exit:west,Bathroom Exit,An west exit back to the hallway,hallway3,false
+    room:study,Study,A plain room that appears to have used by the worker of the household. A single desk stands in the center of the room.,hallway3,false
         item:k4,shard4,A part of what seems to be an important key.,false
         container:desk,Desk,A desk where office work used to be done.,false
-        exit:east,Study Exit,An east exit back to the hallway,false
+        exit:east,Study Exit,An east exit back to the hallway,hallway3,false
     room:vault,Vault,An room that is an oxymoron to the rest of the house. The door appears to be somewhat newer with four seperate locks that needs a coloured key for each one.,true
         item:brooch,Brooch,The item you embarked on the adventure for. A mysterious brooch made of pure gold.,false
-        exit:south,Vault Exit,An south exit back to the hallway,false
+        exit:south,Vault Exit,An south exit back to the hallway,hallway3,false
 
 
 

@@ -39,22 +39,22 @@ public class Map {
                 floor2[i][j] = empty;
             }
         }
-        outside[1][0] = 'S';
-        outside[2][1] = 'H';
+        outside[0][1] = 'S';
+        outside[1][2] = 'H';
 
-        floor1[0][2] = 'K';
-        floor1[0][1] = 'S';
+        floor1[2][0] = 'K';
+        floor1[1][0] = 'S';
         floor1[2][2] = 'L';
-        floor1[2][1] = 'N';
+        floor1[1][2] = 'N';
         floor1[0][0] = '^';
-        floor1[1][0] = '^';
-        floor1[2][0] = '^';
+        floor1[0][1] = '^';
+        floor1[0][2] = '^';
 
-        floor1[0][2] = 'T';
-        floor1[0][1] = 'S';
+        floor1[2][0] = 'T';
+        floor1[1][0] = 'S';
         floor1[2][2] = 'B';
-        floor1[2][1] = 'N';
-        floor1[1][0] = '*';
+        floor1[1][2] = 'N';
+        floor1[0][1] = '*';
         
     
     }
@@ -113,7 +113,6 @@ public class Map {
         }
     }
 
-    
     /**
      * Returns a string representation of the map, including all rooms.
      *
