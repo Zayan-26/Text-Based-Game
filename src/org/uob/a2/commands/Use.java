@@ -48,7 +48,9 @@ public class Use extends Command {
                                     outcome = x;
                                 }
                             }
-                            outcome.setHidden(false);
+                            if(outcome!=null){
+                                outcome.setHidden(false);
+                            }
                             gameState.getPlayer().addPuzzle();
                             String result = equipment.getUseInformation().getMessage();
                             return result;

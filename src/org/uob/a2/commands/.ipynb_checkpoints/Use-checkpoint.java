@@ -42,8 +42,15 @@ public class Use extends Command {
                             }
                         }
                         if(resulted != null){
-                            GameObject outcome = gameState.getMap().getCurrentRoom().getItem(equipment.getUseInformation().getResult());
-                            outcome.setHidden(false);
+                            GameObject outcome = null;
+                            for(GameObject x: gameState.getMap().getCurrentRoom().getAll()){
+                                if(equipment.getUseInformation().getResult().equals(x.getId())){
+                                    outcome = x;
+                                }
+                            }
+                            if(outcome!=null){
+                                outcome.setHidden(false);
+                            }
                             gameState.getPlayer().addPuzzle();
                             String result = equipment.getUseInformation().getMessage();
                             return result;
