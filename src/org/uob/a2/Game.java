@@ -26,15 +26,15 @@ public class Game {
         GameState gameState = GameStateFileParser.parse("/jupyter/work/CourseWork/zma407/src/org/uob/a2/data.txt");
 
         while(gameState.getPlayer().isActive()){
-        String input = scanner.nextLine();
-        tokeniser.tokenise(tokeniser.sanitise(input));
-        System.out.println(parser.parse(tokeniser.getTokens()).execute(gameState));
-        tokeniser.clear();
-        if(gameState.getPlayer().hasItem("brooch")){
-            System.out.println("You have successfully beaten the game");
-            Quit quit = new Quit();
-            System.out.println(quit.execute(gameState));
-        }
+            String input = scanner.nextLine();
+            tokeniser.tokenise(tokeniser.sanitise(input));
+            System.out.println(parser.parse(tokeniser.getTokens()).execute(gameState));
+            tokeniser.clear();
+            if(gameState.getPlayer().hasItem("brooch")){
+                System.out.println("You have successfully beaten the game");
+                Quit quit = new Quit();
+                System.out.println(quit.execute(gameState));
+            }
         }
     }
 }
