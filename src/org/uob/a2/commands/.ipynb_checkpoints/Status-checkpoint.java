@@ -41,7 +41,7 @@ public class Status extends Command {
             //additional feature status map
             case("map"):
                 String roomName = gameState.getMap().getCurrentRoom().getId();
-                if(roomName.equals("outside")){
+                if(roomName.equals("outside") || roomName.equals("shed")){
                     return gameState.getMap().displayOutside();
                 }
                 else if(roomName.equals("nursery") || roomName.equals("kitchen") || roomName.equals("lounge") || roomName.equals("storage") || roomName.equals("house") || roomName.equals("hallway1")){

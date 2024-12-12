@@ -20,38 +20,37 @@ public class Look extends Command {
         switch(this.value){
             case "room":
                 String desc = "Description: " + gameState.getMap().getCurrentRoom().getDescription() + "\n";
-                desc += "Items: ";
+                desc += "Items:\n";
                 for(Item x: gameState.getMap().getCurrentRoom().getItems()){
                     if(!x.getHidden()){
-                        desc += " ";
+                        desc += "- ";
                         desc += x.getDescription();
                         desc += "\n";
                     }
                 }
                 desc += "\n";
-                desc += "Equipment: ";
+                desc += "Equipment:\n";
                 for(Equipment x: gameState.getMap().getCurrentRoom().getEquipments()){
                     if(!x.getHidden()){
-                        desc += " ";
+                        desc += "- ";
                         desc += x.getDescription();
                         desc += "\n";
                     }
                 }
                 desc += "\n";
-                desc += "Features: ";
+                desc += "Features:\n";
                 for(Feature x: gameState.getMap().getCurrentRoom().getFeatures()){
                     if(!x.getHidden()){
-                        desc += " ";
+                        desc += "- ";
                         desc += x.getDescription();
                         desc += "\n";
                     }
                 }
                 desc += "\n";
-                desc += "\n";
-                desc += "Exits: ";
+                desc += "Exits:\n";
                 for(Exit x: gameState.getMap().getCurrentRoom().getExits()){
                     if(!x.getHidden()){
-                        desc += " ";
+                        desc += "- ";
                         desc += x.getDescription();
                         desc += "\n";
                     }

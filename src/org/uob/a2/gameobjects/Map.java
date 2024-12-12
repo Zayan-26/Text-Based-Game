@@ -26,7 +26,7 @@ public class Map {
 
     public Map(){
         this.rooms = new ArrayList<>();
-        this.roomsVisited = 0;
+        this.roomsVisited = -1;
 
         this.outside = new char[3][3];
         this.floor1 = new char[3][3];
