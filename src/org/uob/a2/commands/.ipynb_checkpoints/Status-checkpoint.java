@@ -38,6 +38,7 @@ public class Status extends Command {
                 for(Equipment x: gameState.getPlayer().getEquipment())
                     player += "- " + x.getDescription() + "\n";
                 return player;
+            //additional feature status map
             case("map"):
                 String roomName = gameState.getMap().getCurrentRoom().getId();
                 if(roomName.equals("outside")){
@@ -47,6 +48,7 @@ public class Status extends Command {
                     return gameState.getMap().displayFloor1();
                 }
                 return gameState.getMap().displayFloor2();
+            //additional feature status score
             case("score"):
                 return "Score: " + String.valueOf(gameState.getScore());
             default:

@@ -62,9 +62,7 @@ public class Combine extends Command {
 
             }
         }
-
         return "You do not have the items or items do not exist.";
-        
     }
 
     @Override

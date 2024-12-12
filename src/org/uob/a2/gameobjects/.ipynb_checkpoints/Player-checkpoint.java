@@ -15,6 +15,7 @@ public class Player {
     private ArrayList<Item> inventory;
     private ArrayList<Equipment> equipment;
     private int puzzles;
+    //boolean variable for when game is active
     private boolean active;
 
     public Player(String name){

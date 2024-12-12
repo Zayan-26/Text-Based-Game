@@ -22,8 +22,7 @@ public class Game {
         Tokeniser tokeniser = new Tokeniser();
         Parser parser = new Parser();
 
-        //file setup
-        File file = new File("/jupyter/work/CourseWork/zma407/src/org/uob/a2/data.txt");
+        //getting file and creating gamestate
         GameState gameState = GameStateFileParser.parse("/jupyter/work/CourseWork/zma407/src/org/uob/a2/data.txt");
 
         while(gameState.getPlayer().isActive()){
