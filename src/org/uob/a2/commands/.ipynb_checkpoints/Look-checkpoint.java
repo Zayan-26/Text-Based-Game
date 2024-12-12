@@ -28,6 +28,7 @@ public class Look extends Command {
                         desc += "\n";
                     }
                 }
+                desc += "\n";
                 desc += "Equipment: ";
                 for(Equipment x: gameState.getMap().getCurrentRoom().getEquipments()){
                     if(!x.getHidden()){
@@ -36,6 +37,7 @@ public class Look extends Command {
                         desc += "\n";
                     }
                 }
+                desc += "\n";
                 desc += "Features: ";
                 for(Feature x: gameState.getMap().getCurrentRoom().getFeatures()){
                     if(!x.getHidden()){
@@ -44,6 +46,7 @@ public class Look extends Command {
                         desc += "\n";
                     }
                 }
+                desc += "\n";
                 desc += "\n";
                 desc += "Exits: ";
                 for(Exit x: gameState.getMap().getCurrentRoom().getExits()){
